@@ -1,12 +1,10 @@
 # Portfolio Part 1: Component Brainstorming
 
-- **Name**: <!-- TODO: fill with first and last name (e.g., Brutus Buckeye) then delete this comment -->
-- **Dot Number**: <!-- TODO: fill with OSU dot number (e.g., buckeye.17) then delete this comment -->
-- **Due Date**: <!-- TODO: fill with due date and time (e.g., 10/17 @ 3:10 PM EST) then delete this comment -->
+- **Name**: Alex Lute
+- **Dot Number**: lute.42
+- **Due Date**: 2026-02-06T13:50:00-05:00
 
 ## Assignment Overview
-
-<!-- TODO: read the assignment overview then delete this comment -->
 
 The overall goal of the portfolio project is to have you design and implement
 your own OSU component. There are no limits to what you choose to design and
@@ -29,8 +27,6 @@ implement.
 
 ## Assignment Checklist
 
-<!-- TODO: browse the checklist then delete this comment -->
-
 To be sure you have completed everything on this assignment, we have littered
 this document with TODO comments. You can browse all of them in VSCode by
 opening the TODOs window from the sidebar. The icon looks like a tree and will
@@ -52,8 +48,6 @@ to the tree diagram (you may remove this one as well):
 
 ## Assignment Learning Objectives
 
-<!-- TODO: read the assignment learning objectives then delete this comment -->
-
 Without learning objectives, there really is no clear reason why a particular
 assessment or activity exists. Therefore, to be completely transparent, here is
 what we're hoping you will learn through this particular aspect of the portfolio
@@ -66,8 +60,6 @@ project. Specifically, students should be able to:
    discipline
 
 ## Assignment Rubric: 10 Points
-
-<!-- TODO: read the assignment rubric then delete this comment -->
 
 Again, to be completely transparent, most of the portfolio project, except the
 final submission, is designed as a formative assessment. Formative assessments
@@ -106,23 +98,33 @@ Below is further rationale/explanation for the rubric items above:
 > brainstorming. Plus it helps us get to know you better! Feel free to share
 > images in this section.
 
-<!-- TODO: briefly talk about your interests then delete this comment.
-Also, protip: you can preview what your response looks like by hitting
-the magnifying glass icon in the upper-right corner or pressing CTRL+K and
-then V. This kind of button combination is called a chord, for whatever
-reason -->
+I'm a low-ish-level systems person. I like touching pointers and moving bytes 
+around. I'm (sigh) a Linux user, a (double sigh) Rust programmer, and (worst
+of all) a FOSS evangelist genereally. My buddy and I run a small hobby computer
+network grown out of homelabs in our basements and we're slowly accidentally
+in the process of becoming a commercial hosting provider! I dream of founding an
+internet service co-op or nonprofit.
+
+One of my favorite educational projects is nand2tetris. The student must design
+a computer capable of playing Tetris, starting with using the NAND gate to 
+implement the other logic gates, and ending with writing an assembler to compile
+a custom assembly language for their computer. I think every computer science 
+student should try at least some bit of this. It's so much fun.
+
+For now, if everything goes as I expect, I'll graduate with a CSE degree and an
+ICA specialization, and I'll try to get a job in cybersecurity. Lots of
+stability there, and good money. I'm also considering graduate school, but the
+field of computer science is so overrun with 'AI' dreh that I don't know if
+there's any research that I'd be interested in working.
+
 
 ## Assignment
-
-<!-- TODO: read the assignment section then delete this comment -->
 
 As previously stated, you are tasked with brainstorming 3 possible components.
 To aid you in this process, we have provided [some example components][example-components]
 that may help you in your brainstorming. All of these components were made at
 some point by one of your peers, so you should feel confident that you can
 accomplish any of them.
-
-<!-- TODO: browse the list of possible projects then delete this comment -->
 
 There is no requirement that you use any of the components listed above.
 If you want to model something else, go for it! Very common early object
@@ -142,8 +144,6 @@ list-like components that have different ways of manipulating the data. Think
 about different ways you might allow a client to manipulate your component.
 
 ### Example Component
-
-<!-- TODO: review this example component then delete this comment -->
 
 To help you brainstorm a few components, we've provided an example below of a
 component you already know well: NaturalNumber. We highly recommend that you
@@ -211,68 +211,112 @@ will likely refine your design to make your implementation easier to use.
 
 > Please use this section to share your designs.
 
-- Component Design #1: <!-- TODO: give component a name then delete this comment -->
+- `TinyVirtualMachine`
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - An extremely minimal 16-bit tape-based Harvard VM on a tiny custom ISA
+      (By the way, I'd make these should-be-`void` methods return the VM object
+      itself because I want to be able to chain operations)
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `TinyVirtualMachine instr(short opcode, short arg)`: Add an instruction to
+      the program memory
+    - `boolean exec()`: Execute the next instruction, return false if execution
+      has halted
+    - `TinyVirtualMachine setMem(short addr, short word)`: Write `data` to
+      `addr` in the data memory
+    - `short getMem(short addr)`: Read a word from the data memory at `addr`
+    - `TinyVirtualMachine rst()`: Clear all memory and reset the program counter
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - `TinyVirtualMchine program(short[] prog)`: Load an entire program into
+    - `TinyVirtualMachine writeMem(short addr, byte[] buf)`: Write `buf` 
+      completely to data memory, starting at `addr`
+    - `TinyVirtualMachine readMem(short addr, byte[] buf)`: Read memory to `buf`
+      starting at `addr`, filling `buf`
+    - `TinyVirtualMachine run(int cycles)`: Repeatedly call exec() `cycles` 
+      times, or if `cycles` is 0, until execution halts
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. A conventional CPU is a state machine, and it is impossible to store 
+        state statelessly.
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - It might make things easier, but none are necessary. Instructions are 
+      stored as `short`s in program memory and other data is stored as `byte`s.
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes, one enum for opcodes, which could also define their structure.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. Each of the four secondary methods is just one of the kernel
+        methods repeated until some condition is met. For example, `run()` 
+        calls `exec()` until `exec()` returns `false`.
 
-- Component Design #2: <!-- TODO: give component a name then delete this comment -->
+- `Maybe<T>`
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - The Maybe monad. Represents the presence or absence of a
+      value, making it possible to chain many operations without breaking
+      out contingency handling at every step.
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `<U> Maybe<U> bind(Function<T, U> f)`: Apply `f` and return
+      its result
+    - `boolean is_some()`: Return whether `this` contains a value.
+    - `T get()`: Assert that `this` contains a value, and return that 
+      value.
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - `<U> <Maybe<U>> map(Function<T, U> f)`: Apply `f` to the value inside if
+      it exists; otherwise propagate None
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No. Maybe is stateless
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - No, the Java type system can represent all required concepts
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Internally this would be represented by an enum containing two variants,
+        Some and None. I'd have to try writing this to figure out how this would 
+        technically work.
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      - Yes. Test `is_some` - if true, get(), call f on the value, return new 
+        Some of that value; else return None.
+      
 
-- Component Design #3: <!-- TODO: give component a name then delete this comment -->
+`CellularAutomaton<BiFunction<Boolean, Boolean, Boolean>>`
   - **Description**:
-    - <!-- TODO: describe your component then delete this comment -->
+    - A one-dimensional binary cellular automaton by a custom predicate on the
+      state of a cell's immediate neighbors
   - **Kernel Methods**:
-    - <!-- TODO: list kernel methods then delete this comment -->
+    - `void tick()`: Advance one time step (apply the predicate once to every 
+      cell)
+    - `void toggle(int index)`: Toggle the cell at `index`
+    - `boolean at(int index)`: Get the state of the cell at `index`
   - **Secondary Methods**:
-    - <!-- TODO: list secondary methods then delete this comment -->
+    - `boolean[] getState()`: Get an array representation of the current state 
+      of the automaton
+    - `void blank()`: Set all cells to `false`
   - **Additional Considerations** (*note*: "I don't know" is an acceptable
     answer for each of the following questions):
     - Would this component be mutable? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      Yes, cellular automata are state machines, and it would be very
+      inefficient to raise a new object on every tick
     - Would this component rely on any internal classes (e.g., `Map.Pair`)?
       Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      No. The entire internal state can be represented by any type capable of
+      maintaining a list of true-false values (with the exception of the
+      predicate, which would be stored in a generic attribute using standard 
+      library interfaces, which I assume is OK because we use Comparable, 
+      Iterator, ... in class).
     - Would this component need any enums or constants (e.g.,
       `Program.Instruction`)? Answer and explain:
-      - <!-- TODO: provide an argument then delete this comment -->
+      No, as explained above, the internal representation is sufficiently simple
+      that these are not required or helpful
     - Can you implement your secondary methods using your kernel methods?
       Answer, explain, and give at least one example:
-      - <!-- TODO: provide an argument then delete this comment -->
+      Yes. Like in TinyVirtualMachine, each of these are just repeated
+      applications of kernel methods. `blank()` would test the state of each 
+      cell in the automaton, and if it is true, would flip it false.
 
 ## Post-Assignment
 
@@ -280,8 +324,6 @@ The following sections detail everything that you should do once you've
 completed the assignment.
 
 ### Changelog
-
-<!-- TODO: create CHANGELOG then delete this comment -->
 
 At the end of every assignment, you should update the
 [CHANGELOG.md](../../CHANGELOG.md) file found in the root of the project folder.
@@ -320,8 +362,6 @@ of development.
 
 ### Submission
 
-<!-- TODO: read the submission instructions then delete this comment -->
-
 If you have completed the assignment using this template, we recommend that
 you convert it to a PDF before submission. If you're not sure how, check out
 this [Markdown to PDF guide][markdown-to-pdf-guide]. However, PDFs should be
@@ -329,8 +369,6 @@ created for you automatically every time you save, so just double check that
 all your work is there before submitting. For future assignments, you will
 just be submitting a link to a pull request. This will be the only time
 you have to submit any PDFs.
-
-<!-- TODO: upload a PDF of this document and the CHANGELOG to Carmen then delete this comment -->
 
 ### Peer Review
 
